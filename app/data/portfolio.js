@@ -1,0 +1,173 @@
+// ─── Portfolio Data ───────────────────────────────────────────────────────────
+// Edit this file to customize all portfolio content
+
+export const personal = {
+  name: "Jonh Daveson Dator",
+  role: "Quality Assurance / Web Developer",
+  tagline: "Focused on QA & Web Development",
+  bio: "I test and build web applications with the help of modern AI-assisted coding tools, focused on catching bugs early and building things that actually work.",
+  location: "Sampaloc, Quezon",
+  email: "thejddator@gmail.com",
+  phone: "09309847883",
+  availableForWork: true,
+  socials: {
+    github: "https://github.com/cybber-pandda",
+    linkedin: "https://www.linkedin.com/in/jddator",
+    twitter: "",
+    email: "mailto:thejddator@gmail.com",
+  },
+  resumeUrl: "/resume.pdf",
+};
+
+export const skills = [
+  {
+    category: "Quality Assurance",
+    icon: "Shield",
+    items: [
+      "Manual Testing",
+      "Black Box Testing",
+      "Functional Testing",
+      "Regression Testing",
+      "Test Case Design & Documentation",
+      "Bug Tracking & Defect Reporting",
+      "TestSprite",
+      "Postman (API testing basics)",
+    ],
+  },
+  {
+    category: "Web Development",
+    icon: "Monitor",
+    items: [
+      "Laravel",
+      "React",
+      "Inertia.js",
+      "HTML & CSS",
+      "Tailwind CSS",
+      "MySQL",
+    ],
+  },
+  {
+    category: "Tools, AI & Deployment",
+    icon: "Wrench",
+    items: [
+      "Claude (implementation planning & complex backend logic)",
+      "Gemini (frontend development)",
+      "Figma",
+      "Draw.io",
+      "Google Sheets",
+      "Git",
+      "Hostinger (deployment)",
+      "DigitalOcean (basic droplet setup)",
+    ],
+  },
+];
+
+export const projects = [
+  {
+    id: 1,
+    title: "TantucoCTC — Order Management System",
+    description: "A Web-based Order Management and Delivery Tracking System for Tantuco Construction and Trading Corporation",
+    longDescription: "Tantuco-CTC handles the complete procurement-to-delivery pipeline, including product catalogs, purchase requests, quotations, payment processing with credit terms, inventory management with batch tracking, real-time GPS delivery tracking, and detailed reporting for different user roles (Super Admin, Sales Officer, Delivery Rider, and B2B clients).",
+    tags: ["PHP 8", "Laravel 8", "Blade", "JavaScript", "SCSS"],
+    category: "Capstone",
+    liveUrl: "#",
+    githubUrl: "",
+    featured: true,
+    gradient: "from-blue-500/20 to-cyan-600/20",
+    accentColor: "#3b82f6",
+    year: 2024,
+    docs: [
+      { label: "Bug Documentation", url: "https://drive.google.com/drive/folders/15THsK7iz2DoZslVg8yaK-jy0MrXpkcl3" },
+      { label: "UI Design (Figma)", url: "https://www.figma.com/design/itnRQquTc7O04KLUt0lzWE/Backup?node-id=1-53862&t=qFs934QiWSsFU4fm-1" },
+    ],
+  },
+  {
+    id: 2,
+    title: "BaleLink — Wholesale Marketplace",
+    description: "An enterprise-grade B2B wholesale marketplace, inventory management, logistics, and dispatch coordination platform.",
+    longDescription: "Built with Laravel 12, Inertia.js v2, and React 18. Manages KYB verification, dynamic tiered pricing, real-time messaging, rider dispatching, and ledger accounting — all from a single platform.",
+    tags: ["Laravel 12", "Inertia.js v2", "React 18", "MySQL"],
+    category: "Client Project",
+    liveUrl: "https://bale-link.nathaliag-cstc.com",
+    githubUrl: "",
+    featured: true,
+    gradient: "from-emerald-500/20 to-teal-600/20",
+    accentColor: "#10b981",
+    year: 2025,
+  },
+  {
+    id: 3,
+    title: "InternTrack — Internship Manager",
+    description: "A full-featured internship management system for interns, supervisors, and departments.",
+    longDescription: "Built with Laravel 12, Inertia.js v2, and React 18. Manages interns, supervisors, departments, tasks, evaluations, attendance, and more — all from a single platform.",
+    tags: ["Laravel 12", "Inertia.js v2", "React 18"],
+    category: "Prototype",
+    liveUrl: "https://creativeportfolio.tech",
+    githubUrl: "https://github.com/cybber-pandda/dynamic_interntracking",
+    featured: false,
+    gradient: "from-purple-500/20 to-violet-600/20",
+    accentColor: "#8b5cf6",
+    year: 2025,
+    docs: [
+      { label: "Test & Bug Documentation", url: "https://docs.google.com/spreadsheets/d/10ov94A4gimR29zI_kjaCvg65LQXHlFMCUqa-kWnX6lY/edit?gid=1002507232#gid=1002507232" },
+    ],
+  },
+  {
+    id: 4,
+    title: "StockSavor — Restaurant Operations",
+    description: "A modern, role-based inventory management system built for restaurant operations.",
+    longDescription: "StockSavor streamlines ingredient tracking, stock-in/stock-out workflows, batch management with FIFO (First In, First Out), and expired ingredient handling — all through an intuitive, mobile-friendly interface.",
+    tags: ["Laravel", "React", "Inertia.js", "MySQL"],
+    category: "Personal",
+    liveUrl: "",
+    githubUrl: "https://github.com/cybber-pandda/StockSavor",
+    featured: false,
+    gradient: "from-amber-500/20 to-orange-600/20",
+    accentColor: "#f59e0b",
+    year: 2025,
+  },
+  {
+    id: 5,
+    title: "Artisora — Web Application",
+    description: "A modern full-stack web application combining a robust PHP backend with a dynamic React frontend.",
+    longDescription: "Built with Laravel 12, React 18, and Tailwind CSS, enhanced with real-time capabilities through Pusher and Inertia.js integration.",
+    tags: ["Laravel 12", "React 18", "Tailwind CSS", "Pusher", "Inertia.js"],
+    category: "Personal",
+    liveUrl: "",
+    githubUrl: "https://github.com/cybber-pandda/artisora",
+    featured: false,
+    gradient: "from-pink-500/20 to-rose-600/20",
+    accentColor: "#ec4899",
+    year: 2025,
+  },
+];
+
+export const blogPosts = [
+  {
+    title: "The Architecture of Great Developer Tools",
+    excerpt:
+      "What separates tools that developers love from tools they merely tolerate? A deep dive into CLI ergonomics, progressive disclosure, and the 'pit of success' philosophy.",
+    date: "Jan 12, 2025",
+    readTime: "8 min read",
+    tags: ["DX", "Architecture"],
+    url: "https://blog.dev",
+  },
+  {
+    title: "Building Real-Time Features That Actually Scale",
+    excerpt:
+      "WebSockets, SSE, long-polling, or Kafka? A pragmatic comparison of real-time architectures with concrete examples from production systems.",
+    date: "Dec 3, 2024",
+    readTime: "11 min read",
+    tags: ["Backend", "WebSockets"],
+    url: "https://blog.dev",
+  },
+  {
+    title: "Framer Motion Deep Dive: Layout Animations",
+    excerpt:
+      "Layout animations are Framer Motion's most powerful — and misunderstood — feature. This guide covers shared layout, FLIP technique internals, and gotchas.",
+    date: "Nov 18, 2024",
+    readTime: "6 min read",
+    tags: ["React", "Animation"],
+    url: "https://blog.dev",
+  },
+];
