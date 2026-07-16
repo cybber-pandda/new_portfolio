@@ -61,7 +61,11 @@ function ProjectModal({ project, onClose }) {
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
             >
               <div className="h-48 overflow-hidden">
-                <ProjectThumbnail {...project} />
+                {project.image ? (
+                  <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top" />
+                ) : (
+                  <ProjectThumbnail {...project} />
+                )}
               </div>
 
               <div className="p-6">
@@ -69,6 +73,9 @@ function ProjectModal({ project, onClose }) {
                   <div>
                     <span className="font-mono-accent text-xs text-slate-500">{project.year}</span>
                     <h3 className="text-xl font-bold text-white mt-1">{project.title}</h3>
+                    {project.role && (
+                      <p className="text-cyan-400 font-medium text-sm mt-1">{project.role}</p>
+                    )}
                   </div>
                   <button
                     onClick={onClose}
@@ -79,9 +86,17 @@ function ProjectModal({ project, onClose }) {
                   </button>
                 </div>
 
-                <p className="text-slate-400 text-sm leading-relaxed mb-5">
+                <p className="text-slate-400 text-base leading-relaxed mb-4">
                   {project.longDescription}
                 </p>
+
+                {project.achievements && (
+                  <ul className="list-disc list-outside ml-5 text-slate-300 text-base leading-relaxed mb-6 space-y-2">
+                    {project.achievements.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.tags.map((tag) => (
@@ -101,7 +116,7 @@ function ProjectModal({ project, onClose }) {
                           href={doc.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium text-slate-400 border border-white/5 bg-white/5 hover:text-white hover:bg-white/10 hover:border-white/10 transition-colors duration-200"
+                          className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-400 border border-white/5 bg-white/5 hover:text-white hover:bg-white/10 hover:border-white/10 transition-colors duration-200 min-h-[44px]"
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
                         >
@@ -168,11 +183,15 @@ function ProjectCard({ project, onClick, index }) {
     >
       <div className="relative h-44 overflow-hidden">
         <motion.div
-          className="w-full h-full"
+          className="w-full h-full bg-slate-900"
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.4 }}
         >
-          <ProjectThumbnail {...project} />
+          {project.image ? (
+            <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top" />
+          ) : (
+            <ProjectThumbnail {...project} />
+          )}
         </motion.div>
 
         {((project.liveUrl && project.liveUrl !== "#" && project.liveUrl !== "") || (project.githubUrl && project.githubUrl !== "")) && (
@@ -182,7 +201,7 @@ function ProjectCard({ project, onClick, index }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors"
+                className="w-11 h-11 flex items-center justify-center rounded-xl bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors"
                 onClick={(e) => e.stopPropagation()}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -196,7 +215,7 @@ function ProjectCard({ project, onClick, index }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors"
+                className="w-11 h-11 flex items-center justify-center rounded-xl bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors"
                 onClick={(e) => e.stopPropagation()}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -218,7 +237,7 @@ function ProjectCard({ project, onClick, index }) {
 
       <div className="p-5">
         <div className="flex items-start justify-between gap-2 mb-2">
-          <h3 className="text-base font-bold text-white leading-tight group-hover:text-cyan-400 transition-colors duration-200">
+          <h3 className="text-lg font-bold text-white leading-tight group-hover:text-cyan-400 transition-colors duration-200">
             {project.title}
           </h3>
           <ArrowUpRight
@@ -227,7 +246,7 @@ function ProjectCard({ project, onClick, index }) {
           />
         </div>
 
-        <p className="text-slate-400 text-sm leading-relaxed mb-4 line-clamp-3">
+        <p className="text-slate-400 text-base leading-relaxed mb-4 line-clamp-3">
           {project.description}
         </p>
 
@@ -272,13 +291,23 @@ export default function Projects() {
             <h2 className="text-3xl sm:text-4xl font-bold text-white section-line">
               Projects & Work
             </h2>
-            <p className="mt-5 text-slate-400 max-w-xl">
+            <p className="mt-5 text-slate-400 text-base md:text-lg max-w-xl">
               A selection of projects spanning web applications, open-source tools, and production systems. Click any card for details.
             </p>
           </motion.div>
 
+          <div className="md:hidden flex items-center justify-end gap-1.5 text-[11px] font-mono-accent text-cyan-400/50 tracking-wider uppercase mb-3">
+            <span>Swipe to scroll</span>
+            <motion.span
+              animate={{ x: [0, 4, 0] }}
+              transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+            >
+              →
+            </motion.span>
+          </div>
+
           <motion.div
-            className="flex flex-wrap gap-2 mb-10 relative"
+            className="flex gap-2 overflow-x-auto scrollbar-hide mb-10 md:flex-wrap"
             initial={{ opacity: 0, y: 10 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.15 }}
@@ -291,7 +320,7 @@ export default function Projects() {
                 role="tab"
                 aria-selected={activeFilter === cat}
                 onClick={() => setActiveFilter(cat)}
-                className={`relative px-5 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${activeFilter === cat
+                className={`relative px-5 py-2.5 rounded-xl text-sm font-medium transition-colors duration-200 min-h-[44px] whitespace-nowrap shrink-0 ${activeFilter === cat
                     ? "text-white"
                     : "text-slate-400 hover:text-white"
                   }`}

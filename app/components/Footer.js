@@ -101,12 +101,12 @@ export default function Footer() {
                 target={href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="w-9 h-9 rounded-xl glass flex items-center justify-center text-slate-500 hover:text-cyan-400 hover:border-cyan-400/30 transition-colors"
+                className="w-11 h-11 rounded-xl glass flex items-center justify-center text-slate-500 hover:text-cyan-400 hover:border-cyan-400/30 transition-colors"
                 style={{ border: "1px solid rgba(255,255,255,0.07)" }}
                 whileHover={{ scale: 1.15, y: -2 }}
                 whileTap={{ scale: 0.9 }}
               >
-                <Icon size={16} />
+                <Icon size={18} />
               </motion.a>
             ))}
           </div>

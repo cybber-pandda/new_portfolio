@@ -67,9 +67,17 @@ export const projects = [
     id: 1,
     title: "TantucoCTC — Order Management System",
     description: "A Web-based Order Management and Delivery Tracking System for Tantuco Construction and Trading Corporation",
-    longDescription: "Tantuco-CTC handles the complete procurement-to-delivery pipeline, including product catalogs, purchase requests, quotations, payment processing with credit terms, inventory management with batch tracking, real-time GPS delivery tracking, and detailed reporting for different user roles (Super Admin, Sales Officer, Delivery Rider, and B2B clients).",
+    longDescription: "Tantuco-CTC handles the complete procurement-to-delivery pipeline, including product catalogs, purchase requests, quotations, payment processing with credit terms, inventory management with batch tracking, real-time GPS delivery tracking, and detailed reporting.",
+    role: "QA Tester, UI/UX Designer & Developer",
+    achievements: [
+      "Executed 40+ test cases and documented 50+ bugs, annotating UI defects directly on Figma mockups for developer reference.",
+      "Debugged and resolved the majority of the system's core bugs to ensure a stable production release.",
+      "Designed activity diagrams in Draw.io for 4 user roles, mapping system flow to reduce logic gaps during development.",
+      "Created end-to-end UI design in Figma based on system requirements."
+    ],
     tags: ["PHP 8", "Laravel 8", "Blade", "JavaScript", "SCSS"],
     category: "Capstone",
+    image: "", // ADD YOUR SCREENSHOT PATH HERE (e.g., "/images/tantuco.png")
     liveUrl: "#",
     githubUrl: "",
     featured: true,
@@ -86,8 +94,14 @@ export const projects = [
     title: "BaleLink — Wholesale Marketplace",
     description: "An enterprise-grade B2B wholesale marketplace, inventory management, logistics, and dispatch coordination platform.",
     longDescription: "Built with Laravel 12, Inertia.js v2, and React 18. Manages KYB verification, dynamic tiered pricing, real-time messaging, rider dispatching, and ledger accounting — all from a single platform.",
+    role: "Full-Stack Developer",
+    achievements: [
+      "Built a full-stack wholesale marketplace (Laravel, React, Inertia.js, MySQL) covering inventory management, logistics, and dispatch coordination.",
+      "Designed role-based access and workflows for 7 user roles including Super Admin, Finance, Logistics, and Courier."
+    ],
     tags: ["Laravel 12", "Inertia.js v2", "React 18", "MySQL"],
     category: "Client Project",
+    image: "", // ADD YOUR SCREENSHOT PATH HERE
     liveUrl: "https://bale-link.nathaliag-cstc.com",
     githubUrl: "",
     featured: true,
@@ -100,8 +114,14 @@ export const projects = [
     title: "InternTrack — Internship Manager",
     description: "A full-featured internship management system for interns, supervisors, and departments.",
     longDescription: "Built with Laravel 12, Inertia.js v2, and React 18. Manages interns, supervisors, departments, tasks, evaluations, attendance, and more — all from a single platform.",
+    role: "Full-Stack Developer",
+    achievements: [
+      "Independently built a full-featured internship management prototype (Laravel, React, Inertia.js, Tailwind CSS, MySQL) with attendance tracking, task management, and period evaluations.",
+      "Extended the original system scope with time-tracking, intern grading, and project assignment across 3 user roles."
+    ],
     tags: ["Laravel 12", "Inertia.js v2", "React 18"],
     category: "Prototype",
+    image: "", // ADD YOUR SCREENSHOT PATH HERE
     liveUrl: "https://creativeportfolio.tech",
     githubUrl: "https://github.com/cybber-pandda/dynamic_interntracking",
     featured: false,
@@ -117,8 +137,10 @@ export const projects = [
     title: "StockSavor — Restaurant Operations",
     description: "A modern, role-based inventory management system built for restaurant operations.",
     longDescription: "StockSavor streamlines ingredient tracking, stock-in/stock-out workflows, batch management with FIFO (First In, First Out), and expired ingredient handling — all through an intuitive, mobile-friendly interface.",
+    role: "Full-Stack Developer",
     tags: ["Laravel", "React", "Inertia.js", "MySQL"],
     category: "Personal",
+    image: "", // ADD YOUR SCREENSHOT PATH HERE
     liveUrl: "",
     githubUrl: "https://github.com/cybber-pandda/StockSavor",
     featured: false,
@@ -131,8 +153,10 @@ export const projects = [
     title: "Artisora — Web Application",
     description: "A modern full-stack web application combining a robust PHP backend with a dynamic React frontend.",
     longDescription: "Built with Laravel 12, React 18, and Tailwind CSS, enhanced with real-time capabilities through Pusher and Inertia.js integration.",
+    role: "Full-Stack Developer",
     tags: ["Laravel 12", "React 18", "Tailwind CSS", "Pusher", "Inertia.js"],
     category: "Personal",
+    image: "", // ADD YOUR SCREENSHOT PATH HERE
     liveUrl: "",
     githubUrl: "https://github.com/cybber-pandda/artisora",
     featured: false,

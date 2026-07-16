@@ -152,7 +152,7 @@ export default function Navbar() {
             </div>
 
             <motion.button
-              className="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+              className="md:hidden p-3 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
               onClick={() => setIsOpen((v) => !v)}
               whileTap={{ scale: 0.9 }}
               aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -187,7 +187,7 @@ export default function Navbar() {
                 </span>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-white"
+                  className="p-3 rounded-lg text-slate-400 hover:text-white"
                   aria-label="Close menu"
                 >
                   <X size={20} />

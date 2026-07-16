@@ -205,15 +205,6 @@ export default function Hero() {
                 <Download size={16} />
                 Resume
               </motion.a>
-              <motion.button
-                onClick={() => handleScroll("#contact")}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-slate-300 hover:text-white transition-colors duration-200"
-                whileHover={{ scale: 1.04, x: 2 }}
-                whileTap={{ scale: 0.96 }}
-              >
-                Contact Me
-                <ArrowRight size={16} className="text-cyan-400" />
-              </motion.button>
             </motion.div>
 
             <motion.div

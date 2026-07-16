@@ -42,7 +42,7 @@ function FormField({ label, id, type = "text", name, value, onChange, error, pla
   const Tag = rows ? "textarea" : "input";
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-slate-300">
+      <label htmlFor={id} className="text-base font-medium text-slate-300">
         {label}
       </label>
       <Tag
@@ -54,7 +54,7 @@ function FormField({ label, id, type = "text", name, value, onChange, error, pla
         placeholder={placeholder}
         rows={rows}
         required
-        className={`w-full glass rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 input-glow transition-all duration-200 resize-none ${
+        className={`w-full glass rounded-xl px-4 py-3 text-base text-white placeholder-slate-600 input-glow transition-all duration-200 resize-none ${
           error ? "border-red-500/50 bg-red-500/5" : "border-white/10 hover:border-white/20"
         }`}
         style={{ border: error ? "1px solid rgba(239,68,68,0.4)" : "1px solid rgba(255,255,255,0.08)" }}
@@ -93,7 +93,7 @@ function ContactInfoCard() {
       </div>
 
       <div className="glass rounded-2xl p-5 flex flex-col gap-4" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
-        <h3 className="text-sm font-semibold text-white">Get in Touch</h3>
+        <h3 className="text-base font-semibold text-white">Get in Touch</h3>
         {links.map(({ icon: Icon, label, value, href }) => (
           <div key={label} className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500/15 to-blue-600/15 border border-cyan-400/15 flex items-center justify-center shrink-0">
@@ -106,12 +106,12 @@ function ContactInfoCard() {
                   href={href}
                   target={href.startsWith("mailto") ? undefined : "_blank"}
                   rel="noopener noreferrer"
-                  className="text-sm text-slate-300 hover:text-cyan-400 transition-colors truncate block"
+                  className="text-base text-slate-300 hover:text-cyan-400 transition-colors truncate block"
                 >
                   {value}
                 </a>
               ) : (
-                <span className="text-sm text-slate-300">{value}</span>
+                <span className="text-base text-slate-300">{value}</span>
               )}
             </div>
           </div>
@@ -126,7 +126,7 @@ function ContactInfoCard() {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500" />
         </div>
-        <p className="text-xs text-slate-400 leading-relaxed">
+        <p className="text-sm text-slate-400 leading-relaxed">
           I'm currently <span className="text-green-400 font-medium">available for freelance work</span> and full-time opportunities. Response time: within 24 hours.
         </p>
       </div>
@@ -306,7 +306,7 @@ export default function Contact() {
                   </motion.div>
                   <div>
                     <h3 className="text-xl font-bold text-white mb-2">Message Sent!</h3>
-                    <p className="text-slate-400 text-sm">Thanks for reaching out. I'll get back to you within 24 hours.</p>
+                    <p className="text-slate-400 text-base">Thanks for reaching out. I'll get back to you within 24 hours.</p>
                   </div>
                   <motion.button
                     onClick={() => setStatus("idle")}
@@ -361,7 +361,7 @@ export default function Contact() {
 
                   {status === "error" && (
                     <motion.div 
-                      className="p-4 rounded-xl border border-red-500/25 bg-red-500/10 text-red-400 text-xs flex items-center gap-2"
+                      className="p-4 rounded-xl border border-red-500/25 bg-red-500/10 text-red-400 text-sm flex items-center gap-2"
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
                     >
