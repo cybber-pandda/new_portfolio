@@ -2,18 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
-/**
- * AnimatedBackground
- * Renders the global background: grid, gradient blobs, and radial vignette.
- * Fixed position so it stays behind all sections.
- */
 export default function AnimatedBackground() {
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-      {/* Grid overlay */}
       <div className="absolute inset-0 bg-grid opacity-70" />
 
-      {/* Primary blob — cyan */}
       <div
         className="blob absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full opacity-20"
         style={{
@@ -23,7 +16,6 @@ export default function AnimatedBackground() {
         }}
       />
 
-      {/* Secondary blob — purple/blue */}
       <div
         className="blob blob-delay-2 absolute top-1/2 -right-40 w-[500px] h-[500px] rounded-full opacity-15"
         style={{
@@ -33,7 +25,6 @@ export default function AnimatedBackground() {
         }}
       />
 
-      {/* Tertiary blob — bottom */}
       <div
         className="blob blob-delay-4 absolute -bottom-40 left-1/3 w-[400px] h-[400px] rounded-full opacity-10"
         style={{
@@ -43,7 +34,6 @@ export default function AnimatedBackground() {
         }}
       />
 
-      {/* Vignette */}
       <div
         className="absolute inset-0"
         style={{

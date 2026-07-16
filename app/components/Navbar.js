@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence, animate } from "framer-motion";
 import { Menu, X, Code2 } from "lucide-react";
+
+let currentScrollAnimation = null;
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -11,24 +13,17 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-/**
- * Navbar
- * Sticky floating navbar with scroll-based opacity, mobile drawer,
- * and active section highlighting.
- */
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
 
-  // Track scroll position for navbar backdrop
   useEffect(() => {
     const unsubscribe = scrollY.on("change", (v) => setScrolled(v > 50));
     return unsubscribe;
   }, [scrollY]);
 
-  // Intersection Observer for active section
   useEffect(() => {
     const sections = NAV_LINKS.map((l) => l.href.slice(1));
     const observers = sections.map((id) => {
@@ -48,8 +43,36 @@ export default function Navbar() {
 
   const handleNavClick = (href) => {
     setIsOpen(false);
+    
+    const sectionId = href.slice(1);
+    setActiveSection(sectionId);
+
     const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
+    if (el) {
+      if (currentScrollAnimation) currentScrollAnimation.stop();
+
+      const targetY = el.getBoundingClientRect().top + window.scrollY;
+
+      currentScrollAnimation = animate(window.scrollY, targetY, {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1],
+        onUpdate: (latest) => window.scrollTo(0, latest),
+        onComplete: () => cleanUp(),
+      });
+
+      const stopAnimation = () => {
+        if (currentScrollAnimation) currentScrollAnimation.stop();
+        cleanUp();
+      };
+
+      const cleanUp = () => {
+        window.removeEventListener("wheel", stopAnimation);
+        window.removeEventListener("touchstart", stopAnimation);
+      };
+
+      window.addEventListener("wheel", stopAnimation, { passive: true });
+      window.addEventListener("touchstart", stopAnimation, { passive: true });
+    }
   };
 
   return (
@@ -69,7 +92,6 @@ export default function Navbar() {
           aria-label="Main navigation"
         >
           <div className="flex items-center justify-between">
-            {/* Logo */}
             <motion.a
               href="#about"
               onClick={(e) => { e.preventDefault(); handleNavClick("#about"); }}
@@ -86,7 +108,6 @@ export default function Navbar() {
               </span>
             </motion.a>
 
-            {/* Desktop nav */}
             <ul className="hidden md:flex items-center gap-1" role="list">
               {NAV_LINKS.map(({ label, href }) => {
                 const sectionId = href.slice(1);
@@ -118,7 +139,6 @@ export default function Navbar() {
               })}
             </ul>
 
-            {/* CTA */}
             <div className="hidden md:flex items-center gap-3">
               <motion.a
                 href="#contact"
@@ -131,7 +151,6 @@ export default function Navbar() {
               </motion.a>
             </div>
 
-            {/* Mobile menu toggle */}
             <motion.button
               className="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
               onClick={() => setIsOpen((v) => !v)}
@@ -145,7 +164,6 @@ export default function Navbar() {
         </nav>
       </motion.header>
 
-      {/* Mobile drawer */}
       <AnimatePresence>
         {isOpen && (
           <>

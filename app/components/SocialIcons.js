@@ -1,6 +1,3 @@
-// app/components/SocialIcons.js
-// Custom social brand icons not available in Lucide React v1.x
-
 export function GithubIcon({ size = 18, className = "" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>

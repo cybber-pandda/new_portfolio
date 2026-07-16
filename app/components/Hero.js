@@ -12,7 +12,6 @@ import { GithubIcon, LinkedinIcon, XTwitterIcon } from "./SocialIcons";
 
 import { personal } from "../data/portfolio";
 
-// ─── Stagger helpers ───────────────────────────────────────────
 const containerVariants = {
   hidden: {},
   visible: {
@@ -29,7 +28,6 @@ const itemVariants = {
   },
 };
 
-// ─── Inline Developer SVG Illustration ────────────────────────
 function DeveloperIllustration() {
   return (
     <svg
@@ -39,13 +37,10 @@ function DeveloperIllustration() {
       className="w-full h-full"
       aria-hidden="true"
     >
-      {/* Monitor */}
       <rect x="60" y="60" width="280" height="180" rx="12" fill="rgba(17,24,39,0.8)" stroke="rgba(6,182,212,0.4)" strokeWidth="1.5"/>
       <rect x="72" y="72" width="256" height="156" rx="6" fill="rgba(10,14,23,0.9)"/>
-      {/* Screen glow */}
       <rect x="72" y="72" width="256" height="156" rx="6" fill="url(#screenGlow)" opacity="0.3"/>
 
-      {/* Code lines */}
       <rect x="90" y="95" width="60" height="6" rx="3" fill="rgba(139,92,246,0.7)"/>
       <rect x="158" y="95" width="40" height="6" rx="3" fill="rgba(6,182,212,0.7)"/>
       <rect x="206" y="95" width="30" height="6" rx="3" fill="rgba(255,255,255,0.2)"/>
@@ -65,16 +60,13 @@ function DeveloperIllustration() {
       <rect x="90" y="185" width="55" height="6" rx="3" fill="rgba(255,255,255,0.15)"/>
       <rect x="153" y="185" width="70" height="6" rx="3" fill="rgba(6,182,212,0.5)"/>
 
-      {/* Cursor blink */}
       <rect x="231" y="185" width="8" height="6" rx="1" fill="rgba(6,182,212,0.9)">
         <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
       </rect>
 
-      {/* Monitor stand */}
       <rect x="185" y="240" width="30" height="20" rx="2" fill="rgba(17,24,39,0.8)" stroke="rgba(6,182,212,0.3)" strokeWidth="1"/>
       <rect x="160" y="258" width="80" height="8" rx="4" fill="rgba(17,24,39,0.8)" stroke="rgba(6,182,212,0.3)" strokeWidth="1"/>
 
-      {/* Floating badges */}
       <g transform="translate(310, 80)">
         <rect width="72" height="28" rx="8" fill="rgba(6,182,212,0.15)" stroke="rgba(6,182,212,0.4)" strokeWidth="1"/>
         <text x="10" y="19" fontFamily="monospace" fontSize="10" fill="rgba(6,182,212,0.9)">&lt;React /&gt;</text>
@@ -88,7 +80,6 @@ function DeveloperIllustration() {
         <text x="25" y="19" textAnchor="middle" fontFamily="monospace" fontSize="10" fill="rgba(59,130,246,0.9)">Inertia</text>
       </g>
 
-      {/* Keyboard hint */}
       <rect x="120" y="278" width="160" height="28" rx="8" fill="rgba(17,24,39,0.6)" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
       {[0,1,2,3,4,5,6,7].map((i) => (
         <rect key={i} x={130 + i * 18} y="285" width="12" height="14" rx="3" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.05)" strokeWidth="0.5"/>
@@ -104,7 +95,6 @@ function DeveloperIllustration() {
   );
 }
 
-// ─── Social link ───────────────────────────────────────────────
 function SocialLink({ href, icon: Icon, label }) {
   return (
     <motion.a
@@ -122,9 +112,6 @@ function SocialLink({ href, icon: Icon, label }) {
   );
 }
 
-/**
- * Hero section — full viewport with staggered text reveal and illustration.
- */
 export default function Hero() {
   const handleScroll = (href) => {
     document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
@@ -133,12 +120,11 @@ export default function Hero() {
   return (
     <section
       id="about"
-      className="relative min-h-screen flex items-center pt-20 pb-12"
+      className="relative min-h-screen flex items-center pt-24 pb-32 md:pb-12"
       aria-label="Hero / About"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* ── Left: Content ─────────────────────────────── */}
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
           <motion.div
             className="flex flex-col gap-6"
             variants={containerVariants}
@@ -146,7 +132,6 @@ export default function Hero() {
             animate="visible"
           >
 
-            {/* Eyebrow */}
             <motion.p
               variants={itemVariants}
               className="font-mono-accent text-sm text-cyan-400 tracking-widest uppercase"
@@ -154,7 +139,6 @@ export default function Hero() {
               <span className="mr-2 opacity-50">~/</span>Hello, world! I'm
             </motion.p>
 
-            {/* Name */}
             <motion.h1
               variants={itemVariants}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight"
@@ -167,7 +151,6 @@ export default function Hero() {
               </span>
             </motion.h1>
 
-            {/* Role */}
             <motion.div variants={itemVariants} className="flex items-center gap-3">
               <Terminal size={20} className="text-cyan-400 shrink-0" />
               <span className="text-xl sm:text-2xl text-slate-300 font-medium">
@@ -175,7 +158,6 @@ export default function Hero() {
               </span>
             </motion.div>
 
-            {/* Tagline */}
             <motion.p
               variants={itemVariants}
               className="text-2xl sm:text-3xl font-semibold mt-6"
@@ -193,7 +175,6 @@ export default function Hero() {
               )}
             </motion.p>
 
-            {/* Bio */}
             <motion.p
               variants={itemVariants}
               className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl"
@@ -201,7 +182,6 @@ export default function Hero() {
               {personal.bio}
             </motion.p>
 
-            {/* CTAs */}
             <motion.div
               variants={itemVariants}
               className="flex flex-wrap gap-4 pt-2"
@@ -236,7 +216,6 @@ export default function Hero() {
               </motion.button>
             </motion.div>
 
-            {/* Socials */}
             <motion.div
               variants={itemVariants}
               className="flex items-center gap-3 pt-2"
@@ -251,14 +230,12 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* ── Right: Illustration ───────────────────────── */}
           <motion.div
-            className="hidden lg:flex justify-end items-center relative"
+            className="hidden md:flex justify-end items-center relative"
             initial={{ opacity: 0, scale: 0.9, x: 40 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Glow ring behind illustration */}
             <div
               className="absolute inset-0 rounded-3xl opacity-20"
               style={{
@@ -267,18 +244,15 @@ export default function Hero() {
                 filter: "blur(40px)",
               }}
             />
-            {/* Card */}
             <div
               className="relative glass rounded-3xl p-6 w-full max-w-md"
               style={{ border: "1px solid rgba(6,182,212,0.15)" }}
             >
-              {/* Sparkle accent */}
               <div className="absolute -top-3 -right-3 w-7 h-7 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/40">
                 <Sparkles size={12} className="text-white" />
               </div>
               <DeveloperIllustration />
 
-              {/* Stats row */}
               <div className="mt-4 grid grid-cols-3 gap-2">
                 {[
                   { val: "BSIT", label: "Graduate" },
@@ -299,20 +273,19 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Scroll hint */}
         <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 0.6 }}
         >
-          <span className="font-mono-accent text-xs text-slate-600 tracking-widest uppercase">
+          <span className="font-mono-accent text-xs text-slate-400 tracking-widest uppercase">
             Scroll
           </span>
           <motion.div
-            className="w-px h-10 bg-gradient-to-b from-cyan-400/60 to-transparent"
-            animate={{ scaleY: [1, 0.4, 1], opacity: [0.6, 0.2, 0.6] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="w-px h-12 bg-gradient-to-b from-cyan-400 to-transparent"
+            animate={{ scaleY: [1, 0.5, 1], opacity: [1, 0.3, 1] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           />
         </motion.div>
       </div>

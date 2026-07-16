@@ -6,22 +6,16 @@ import { Send, CheckCircle, AlertCircle, Loader, Mail, MapPin, Phone, BookOpen, 
 import { GithubIcon, LinkedinIcon, XTwitterIcon } from "./SocialIcons";
 import { personal } from "../data/portfolio";
 
-
-// ─── Contact SVG illustration ──────────────────────────────────
 function ContactIllustration() {
   return (
     <svg viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full max-w-xs mx-auto" aria-hidden="true">
-      {/* Envelope body */}
       <rect x="40" y="70" width="240" height="160" rx="12" fill="rgba(17,24,39,0.8)" stroke="rgba(6,182,212,0.3)" strokeWidth="1.5"/>
-      {/* Envelope flap */}
       <path d="M40 82 L160 155 L280 82" stroke="rgba(6,182,212,0.4)" strokeWidth="1.5" fill="none"/>
       <path d="M40 70 L160 148 L280 70 Z" fill="rgba(6,182,212,0.07)"/>
 
-      {/* Bottom lines */}
       <path d="M40 230 L100 170" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5"/>
       <path d="M280 230 L220 170" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5"/>
 
-      {/* Paper inside */}
       <rect x="90" y="90" width="140" height="110" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)"/>
       <rect x="102" y="106" width="80" height="7" rx="3.5" fill="rgba(6,182,212,0.5)"/>
       <rect x="102" y="121" width="116" height="5" rx="2.5" fill="rgba(255,255,255,0.12)"/>
@@ -29,7 +23,6 @@ function ContactIllustration() {
       <rect x="102" y="145" width="60" height="5" rx="2.5" fill="rgba(255,255,255,0.06)"/>
       <rect x="102" y="162" width="40" height="20" rx="6" fill="rgba(6,182,212,0.35)"/>
 
-      {/* Floating dots/particles */}
       {[[28,40],[290,50],[15,160],[300,140],[160,30],[50,200]].map(([cx,cy],i)=>(
         <circle key={i} cx={cx} cy={cy} r="3" fill="rgba(6,182,212,0.4)" opacity={0.4+i*0.1}>
           <animate attributeName="cy" values={`${cy};${cy-10};${cy}`} dur={`${2+i*0.5}s`} repeatCount="indefinite"/>
@@ -37,7 +30,6 @@ function ContactIllustration() {
         </circle>
       ))}
 
-      {/* Send arrow */}
       <g transform="translate(240,30)">
         <circle cx="20" cy="20" r="20" fill="rgba(6,182,212,0.15)" stroke="rgba(6,182,212,0.4)" strokeWidth="1.5"/>
         <path d="M12 20 L28 20 M22 14 L28 20 L22 26" stroke="#06b6d4" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -46,7 +38,6 @@ function ContactIllustration() {
   );
 }
 
-// ─── Input field ───────────────────────────────────────────────
 function FormField({ label, id, type = "text", name, value, onChange, error, placeholder, rows }) {
   const Tag = rows ? "textarea" : "input";
   return (
@@ -63,7 +54,7 @@ function FormField({ label, id, type = "text", name, value, onChange, error, pla
         placeholder={placeholder}
         rows={rows}
         required
-        className={`w-full glass rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 input-glow transition-all duration-200 resize-none ${
+        className={`w-full glass rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 input-glow transition-all duration-200 resize-none ${
           error ? "border-red-500/50 bg-red-500/5" : "border-white/10 hover:border-white/20"
         }`}
         style={{ border: error ? "1px solid rgba(239,68,68,0.4)" : "1px solid rgba(255,255,255,0.08)" }}
@@ -86,7 +77,6 @@ function FormField({ label, id, type = "text", name, value, onChange, error, pla
   );
 }
 
-// ─── Contact info card ─────────────────────────────────────────
 function ContactInfoCard() {
   const links = [
     { icon: Mail, label: "Email", value: personal.email, href: personal.socials.email },
@@ -98,12 +88,10 @@ function ContactInfoCard() {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Illustration */}
       <div className="h-48">
         <ContactIllustration />
       </div>
 
-      {/* Info items */}
       <div className="glass rounded-2xl p-5 flex flex-col gap-4" style={{ border: "1px solid rgba(255,255,255,0.07)" }}>
         <h3 className="text-sm font-semibold text-white">Get in Touch</h3>
         {links.map(({ icon: Icon, label, value, href }) => (
@@ -130,7 +118,6 @@ function ContactInfoCard() {
         ))}
       </div>
 
-      {/* Availability note */}
       <div
         className="glass rounded-xl p-4 flex items-start gap-3"
         style={{ border: "1px solid rgba(6,182,212,0.15)" }}
@@ -147,7 +134,6 @@ function ContactInfoCard() {
   );
 }
 
-// ─── Validate ──────────────────────────────────────────────────
 function validate(fields) {
   const errors = {};
   if (!fields.name.trim()) errors.name = "Name is required.";
@@ -158,7 +144,6 @@ function validate(fields) {
   return errors;
 }
 
-// ─── What Happens Next Card ────────────────────────────────────
 function WorkflowCard() {
   const steps = [
     {
@@ -199,7 +184,6 @@ function WorkflowCard() {
           const Icon = step.icon;
           return (
             <div key={step.num} className="flex flex-col gap-3 relative">
-              {/* Number and Line */}
               <div className="flex items-center gap-2.5">
                 <span className="text-xs font-mono-accent text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-400/20">
                   {step.num}
@@ -223,9 +207,6 @@ function WorkflowCard() {
   );
 }
 
-/**
- * Contact section — form with validation and success/error states.
- */
 export default function Contact() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -256,7 +237,7 @@ export default function Contact() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "2ed52d1c-82e9-475a-9a73-aba36836a5ba",
+          access_key: "edfe1ce9-e2f2-4623-8d1f-23085010871c",
           name: fields.name,
           email: fields.email,
           message: fields.message,
@@ -280,7 +261,6 @@ export default function Contact() {
   return (
     <section id="contact" className="relative py-24 sm:py-32 scroll-mt-28" aria-label="Contact">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Header */}
         <motion.div
           ref={ref}
           className="mb-14"
@@ -300,7 +280,6 @@ export default function Contact() {
         </motion.div>
 
         <div className="grid lg:grid-cols-5 gap-12 items-start">
-          {/* Form — 3 cols */}
           <motion.div
             className="lg:col-span-3"
             initial={{ opacity: 0, x: -20 }}
@@ -391,7 +370,6 @@ export default function Contact() {
                     </motion.div>
                   )}
 
-                  {/* Submit */}
                   <motion.button
                     type="submit"
                     disabled={status === "loading"}
@@ -431,7 +409,6 @@ export default function Contact() {
             <WorkflowCard />
           </motion.div>
 
-          {/* Info — 2 cols */}
           <motion.div
             className="lg:col-span-2"
             initial={{ opacity: 0, x: 20 }}

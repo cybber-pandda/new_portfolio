@@ -6,46 +6,36 @@ import { ExternalLink, X, ArrowUpRight, Star, FileText } from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import { projects } from "../data/portfolio";
 
-
-// ─── Filter categories ─────────────────────────────────────────
 const CATEGORIES = ["All", "Capstone", "Client Project", "Prototype", "Personal"];
 
-// ─── Placeholder project "screenshot" SVGs ─────────────────────
 function ProjectThumbnail({ gradient, accentColor, title }) {
   return (
     <svg viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full" aria-hidden="true">
-      <rect width="400" height="220" fill="#0a0e17"/>
-      {/* Gradient overlay */}
-      <rect width="400" height="220" fill={`url(#grad-${title.replace(/\s/g,"")})`} opacity="0.6"/>
-      {/* Browser chrome */}
-      <rect x="20" y="20" width="360" height="180" rx="8" fill="rgba(17,24,39,0.8)" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
-      {/* Traffic lights */}
-      <circle cx="38" cy="36" r="5" fill="#ff5f57"/>
-      <circle cx="54" cy="36" r="5" fill="#febc2e"/>
-      <circle cx="70" cy="36" r="5" fill="#28c840"/>
-      {/* URL bar */}
-      <rect x="86" y="28" width="254" height="16" rx="4" fill="rgba(255,255,255,0.05)"/>
-      {/* Content lines */}
-      <rect x="36" y="60" width="120" height="12" rx="3" fill={accentColor} opacity="0.7"/>
-      <rect x="36" y="82" width="200" height="8" rx="3" fill="rgba(255,255,255,0.15)"/>
-      <rect x="36" y="98" width="160" height="8" rx="3" fill="rgba(255,255,255,0.1)"/>
-      <rect x="36" y="120" width="80" height="28" rx="6" fill={accentColor} opacity="0.8"/>
-      {/* Right column card */}
-      <rect x="220" y="56" width="144" height="130" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" strokeWidth="1"/>
-      <rect x="232" y="72" width="80" height="8" rx="3" fill="rgba(255,255,255,0.2)"/>
-      <rect x="232" y="88" width="60" height="6" rx="3" fill="rgba(255,255,255,0.1)"/>
-      <rect x="232" y="110" width="100" height="40" rx="6" fill={accentColor} opacity="0.15"/>
+      <rect width="400" height="220" fill="#0a0e17" />
+      <rect width="400" height="220" fill={`url(#grad-${title.replace(/\s/g, "")})`} opacity="0.6" />
+      <rect x="20" y="20" width="360" height="180" rx="8" fill="rgba(17,24,39,0.8)" stroke="rgba(255,255,255,0.07)" strokeWidth="1" />
+      <circle cx="38" cy="36" r="5" fill="#ff5f57" />
+      <circle cx="54" cy="36" r="5" fill="#febc2e" />
+      <circle cx="70" cy="36" r="5" fill="#28c840" />
+      <rect x="86" y="28" width="254" height="16" rx="4" fill="rgba(255,255,255,0.05)" />
+      <rect x="36" y="60" width="120" height="12" rx="3" fill={accentColor} opacity="0.7" />
+      <rect x="36" y="82" width="200" height="8" rx="3" fill="rgba(255,255,255,0.15)" />
+      <rect x="36" y="98" width="160" height="8" rx="3" fill="rgba(255,255,255,0.1)" />
+      <rect x="36" y="120" width="80" height="28" rx="6" fill={accentColor} opacity="0.8" />
+      <rect x="220" y="56" width="144" height="130" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+      <rect x="232" y="72" width="80" height="8" rx="3" fill="rgba(255,255,255,0.2)" />
+      <rect x="232" y="88" width="60" height="6" rx="3" fill="rgba(255,255,255,0.1)" />
+      <rect x="232" y="110" width="100" height="40" rx="6" fill={accentColor} opacity="0.15" />
       <defs>
-        <linearGradient id={`grad-${title.replace(/\s/g,"")}`} x1="0" y1="0" x2="400" y2="220" gradientUnits="userSpaceOnUse">
-          <stop stopColor={accentColor} stopOpacity="0.3"/>
-          <stop offset="1" stopColor="#3b82f6" stopOpacity="0.1"/>
+        <linearGradient id={`grad-${title.replace(/\s/g, "")}`} x1="0" y1="0" x2="400" y2="220" gradientUnits="userSpaceOnUse">
+          <stop stopColor={accentColor} stopOpacity="0.3" />
+          <stop offset="1" stopColor="#3b82f6" stopOpacity="0.1" />
         </linearGradient>
       </defs>
     </svg>
   );
 }
 
-// ─── Project Modal ─────────────────────────────────────────────
 function ProjectModal({ project, onClose }) {
   return (
     <AnimatePresence>
@@ -63,19 +53,17 @@ function ProjectModal({ project, onClose }) {
             layoutId={`project-card-${project.id}`}
           >
             <motion.div
-              className="relative w-full max-w-2xl glass rounded-2xl overflow-hidden pointer-events-auto"
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto glass rounded-2xl pointer-events-auto"
               style={{ border: `1px solid ${project.accentColor}33` }}
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
             >
-              {/* Thumbnail */}
               <div className="h-48 overflow-hidden">
                 <ProjectThumbnail {...project} />
               </div>
 
-              {/* Content */}
               <div className="p-6">
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div>
@@ -95,14 +83,12 @@ function ProjectModal({ project, onClose }) {
                   {project.longDescription}
                 </p>
 
-                {/* Tags */}
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.tags.map((tag) => (
                     <span key={tag} className="tag-pill">{tag}</span>
                   ))}
                 </div>
 
-                {/* Documentation secondary links */}
                 {project.docs && project.docs.length > 0 && (
                   <div className="mb-6">
                     <p className="text-xs font-mono-accent text-slate-500 uppercase tracking-wider mb-2">
@@ -127,7 +113,6 @@ function ProjectModal({ project, onClose }) {
                   </div>
                 )}
 
-                {/* Links */}
                 <div className="flex gap-3">
                   {project.liveUrl && project.liveUrl !== "#" && project.liveUrl !== "" && (
                     <motion.a
@@ -169,7 +154,6 @@ function ProjectModal({ project, onClose }) {
   );
 }
 
-// ─── Project card ──────────────────────────────────────────────
 function ProjectCard({ project, onClick, index }) {
   return (
     <motion.article
@@ -182,7 +166,6 @@ function ProjectCard({ project, onClick, index }) {
       whileHover={{ y: -6, boxShadow: `0 24px 48px ${project.accentColor}22` }}
       onClick={() => onClick(project)}
     >
-      {/* Thumbnail */}
       <div className="relative h-44 overflow-hidden">
         <motion.div
           className="w-full h-full"
@@ -192,7 +175,6 @@ function ProjectCard({ project, onClick, index }) {
           <ProjectThumbnail {...project} />
         </motion.div>
 
-        {/* Overlay with links */}
         {((project.liveUrl && project.liveUrl !== "#" && project.liveUrl !== "") || (project.githubUrl && project.githubUrl !== "")) && (
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
             {project.liveUrl && project.liveUrl !== "#" && project.liveUrl !== "" && (
@@ -226,7 +208,6 @@ function ProjectCard({ project, onClick, index }) {
           </div>
         )}
 
-        {/* Category badge */}
         {project.featured && (
           <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-500/80 to-blue-600/80 text-white backdrop-blur-sm">
             <Star size={10} fill="currentColor" />
@@ -235,7 +216,6 @@ function ProjectCard({ project, onClick, index }) {
         )}
       </div>
 
-      {/* Body */}
       <div className="p-5">
         <div className="flex items-start justify-between gap-2 mb-2">
           <h3 className="text-base font-bold text-white leading-tight group-hover:text-cyan-400 transition-colors duration-200">
@@ -264,9 +244,6 @@ function ProjectCard({ project, onClick, index }) {
   );
 }
 
-/**
- * Projects section — filterable grid with modal detail view.
- */
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedProject, setSelectedProject] = useState(null);
@@ -282,7 +259,6 @@ export default function Projects() {
     <>
       <section id="projects" className="relative py-24 sm:py-32 scroll-mt-24" aria-label="Projects">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          {/* Header */}
           <motion.div
             ref={headerRef}
             className="mb-10"
@@ -301,9 +277,8 @@ export default function Projects() {
             </p>
           </motion.div>
 
-          {/* Filter tabs */}
           <motion.div
-            className="flex gap-2 mb-10 relative"
+            className="flex flex-wrap gap-2 mb-10 relative"
             initial={{ opacity: 0, y: 10 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.15 }}
@@ -316,11 +291,10 @@ export default function Projects() {
                 role="tab"
                 aria-selected={activeFilter === cat}
                 onClick={() => setActiveFilter(cat)}
-                className={`relative px-5 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${
-                  activeFilter === cat
+                className={`relative px-5 py-2 rounded-xl text-sm font-medium transition-colors duration-200 ${activeFilter === cat
                     ? "text-white"
                     : "text-slate-400 hover:text-white"
-                }`}
+                  }`}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
               >
@@ -336,7 +310,6 @@ export default function Projects() {
             ))}
           </motion.div>
 
-          {/* Grid */}
           <motion.div
             className="flex flex-wrap justify-center gap-6"
             layout
@@ -364,7 +337,6 @@ export default function Projects() {
         </div>
       </section>
 
-      {/* Modal */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}

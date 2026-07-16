@@ -5,10 +5,8 @@ import { motion, useInView } from "framer-motion";
 import { Monitor, Server, Cloud, Wrench, Shield, Sparkles } from "lucide-react";
 import { skills } from "../data/portfolio";
 
-// ─── Icon map ──────────────────────────────────────────────────
 const ICON_MAP = { Monitor, Server, Cloud, Wrench, Shield, Sparkles };
 
-// ─── Animation variants ────────────────────────────────────────
 const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1 } },
@@ -32,7 +30,6 @@ const tagVariants = {
   },
 };
 
-// ─── Skill pill ────────────────────────────────────────────────
 function SkillPill({ name }) {
   return (
     <motion.div
@@ -52,7 +49,6 @@ function SkillPill({ name }) {
   );
 }
 
-// ─── Category card ─────────────────────────────────────────────
 function CategoryCard({ category, icon, items }) {
   const Icon = ICON_MAP[icon] ?? Monitor;
   const ref = useRef(null);
@@ -66,7 +62,6 @@ function CategoryCard({ category, icon, items }) {
       style={{ border: "1px solid rgba(255,255,255,0.07)" }}
       whileHover={{ y: -4, boxShadow: "0 20px 40px rgba(6,182,212,0.08)" }}
     >
-      {/* Header */}
       <div className="flex items-center gap-3 mb-5">
         <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/20 flex items-center justify-center group-hover:border-cyan-400/40 transition-colors duration-300">
           <Icon size={18} className="text-cyan-400" />
@@ -74,7 +69,6 @@ function CategoryCard({ category, icon, items }) {
         <h3 className="text-base font-semibold text-white">{category}</h3>
       </div>
 
-      {/* Skills grid */}
       <motion.div
         className="grid gap-2"
         variants={containerVariants}
@@ -89,7 +83,6 @@ function CategoryCard({ category, icon, items }) {
   );
 }
 
-// ─── Floating tech badge (decorative) ─────────────────────────
 function TechBadge({ name, x, y, delay }) {
   return (
     <motion.div
@@ -109,9 +102,6 @@ function TechBadge({ name, x, y, delay }) {
   );
 }
 
-/**
- * Skills section — grouped by category with proficiency bars.
- */
 export default function Skills() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
@@ -119,7 +109,6 @@ export default function Skills() {
   return (
     <section id="skills" className="relative py-24 sm:py-32 scroll-mt-24" aria-label="Skills">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section header */}
         <motion.div
           ref={ref}
           className="mb-14"
@@ -138,7 +127,6 @@ export default function Skills() {
           </p>
         </motion.div>
 
-        {/* Cards grid */}
         <motion.div
           className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
           variants={containerVariants}

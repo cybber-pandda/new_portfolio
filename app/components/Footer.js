@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, animate } from "framer-motion";
 import { Mail, Code2, Heart } from "lucide-react";
 import { GithubIcon, LinkedinIcon, XTwitterIcon } from "./SocialIcons";
 import { personal } from "../data/portfolio";
 
+let currentScrollAnimation = null;
 
 const NAV = [
   { label: "About", href: "#about" },
@@ -20,13 +21,34 @@ const SOCIALS = [
   { icon: Mail, href: personal.socials.email, label: "Email" },
 ];
 
-
-/**
- * Footer component.
- */
 export default function Footer() {
   const handleNavClick = (href) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    const el = document.querySelector(href);
+    if (el) {
+      if (currentScrollAnimation) currentScrollAnimation.stop();
+
+      const targetY = el.getBoundingClientRect().top + window.scrollY;
+      
+      currentScrollAnimation = animate(window.scrollY, targetY, {
+        duration: 1.2,
+        ease: [0.22, 1, 0.36, 1],
+        onUpdate: (latest) => window.scrollTo(0, latest),
+        onComplete: () => cleanUp(),
+      });
+
+      const stopAnimation = () => {
+        if (currentScrollAnimation) currentScrollAnimation.stop();
+        cleanUp();
+      };
+
+      const cleanUp = () => {
+        window.removeEventListener("wheel", stopAnimation);
+        window.removeEventListener("touchstart", stopAnimation);
+      };
+
+      window.addEventListener("wheel", stopAnimation, { passive: true });
+      window.addEventListener("touchstart", stopAnimation, { passive: true });
+    }
   };
 
   return (
@@ -34,7 +56,6 @@ export default function Footer() {
       className="relative border-t py-12"
       style={{ borderColor: "rgba(255,255,255,0.06)" }}
     >
-      {/* Gradient border */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 h-px w-64"
         style={{
@@ -44,7 +65,6 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col items-center gap-8">
-          {/* Logo */}
           <motion.div
             className="cursor-pointer inline-flex items-center align-middle"
             whileHover={{ scale: 1.05 }}
@@ -58,7 +78,6 @@ export default function Footer() {
             </span>
           </motion.div>
 
-          {/* Nav links */}
           <nav aria-label="Footer navigation">
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2" role="list">
               {NAV.map(({ label, href }) => (
@@ -74,7 +93,6 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Socials */}
           <div className="flex items-center gap-3">
             {SOCIALS.filter(s => s.href).map(({ icon: Icon, href, label }) => (
               <motion.a
@@ -93,7 +111,6 @@ export default function Footer() {
             ))}
           </div>
 
-          {/* Credit */}
           <p className="text-xs text-slate-600 text-center flex items-center gap-1.5 flex-wrap justify-center">
             <span>© {new Date().getFullYear()} {personal.name}</span>
           </p>
