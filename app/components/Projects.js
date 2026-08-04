@@ -1,8 +1,18 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { ExternalLink, X, ArrowUpRight, Star, FileText } from "lucide-react";
+import {
+  ExternalLink,
+  X,
+  ArrowUpRight,
+  Star,
+  FileText,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+} from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import { projects } from "../data/portfolio";
 
@@ -37,6 +47,26 @@ function ProjectThumbnail({ gradient, accentColor, title }) {
 }
 
 function ProjectModal({ project, onClose }) {
+  const [activeImage, setActiveImage] = useState(0);
+  const screenshots = project?.screenshots?.length
+    ? project.screenshots
+    : project?.image
+      ? [{ src: project.image, alt: project.title, label: project.title }]
+      : [];
+  const currentScreenshot = screenshots[activeImage];
+
+  useEffect(() => {
+    setActiveImage(0);
+  }, [project?.id]);
+
+  const showPreviousImage = () => {
+    setActiveImage((index) => (index - 1 + screenshots.length) % screenshots.length);
+  };
+
+  const showNextImage = () => {
+    setActiveImage((index) => (index + 1) % screenshots.length);
+  };
+
   return (
     <AnimatePresence>
       {project && (
@@ -53,20 +83,106 @@ function ProjectModal({ project, onClose }) {
             layoutId={`project-card-${project.id}`}
           >
             <motion.div
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto glass rounded-2xl pointer-events-auto"
+              className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto glass rounded-2xl pointer-events-auto"
               style={{ border: `1px solid ${project.accentColor}33` }}
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
             >
-              <div className="h-48 overflow-hidden">
-                {project.image ? (
-                  <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top" />
-                ) : (
+              {currentScreenshot ? (
+                <div className="bg-slate-950 border-b border-white/5">
+                  <div className="relative aspect-video overflow-hidden">
+                    <Image
+                      src={currentScreenshot.src}
+                      alt={currentScreenshot.alt || project.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 1024px"
+                      className="object-contain"
+                    />
+
+                    {screenshots.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={showPreviousImage}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-slate-950/80 text-white backdrop-blur-sm transition-colors hover:bg-slate-900"
+                          aria-label="Show previous project screenshot"
+                        >
+                          <ChevronLeft size={20} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={showNextImage}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-slate-950/80 text-white backdrop-blur-sm transition-colors hover:bg-slate-900"
+                          aria-label="Show next project screenshot"
+                        >
+                          <ChevronRight size={20} />
+                        </button>
+                      </>
+                    )}
+
+                    <a
+                      href={currentScreenshot.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-slate-950/80 text-white backdrop-blur-sm transition-colors hover:bg-slate-900"
+                      aria-label="Open full-size screenshot"
+                    >
+                      <Maximize2 size={17} />
+                    </a>
+                  </div>
+
+                  <div className="flex items-start justify-between gap-4 border-t border-white/5 px-4 py-3">
+                    <div>
+                      <p className="text-sm font-semibold text-white">
+                        {currentScreenshot.label || project.title}
+                      </p>
+                      {currentScreenshot.description && (
+                        <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                          {currentScreenshot.description}
+                        </p>
+                      )}
+                    </div>
+                    {screenshots.length > 1 && (
+                      <span className="shrink-0 font-mono-accent text-xs text-slate-500">
+                        {activeImage + 1} / {screenshots.length}
+                      </span>
+                    )}
+                  </div>
+
+                  {screenshots.length > 1 && (
+                    <div className="scrollbar-hide flex gap-2 overflow-x-auto border-t border-white/5 px-4 py-3">
+                      {screenshots.map((screenshot, index) => (
+                        <button
+                          type="button"
+                          key={screenshot.src}
+                          onClick={() => setActiveImage(index)}
+                          className={`relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg border transition-all ${
+                            index === activeImage
+                              ? "border-cyan-400 ring-2 ring-cyan-400/20"
+                              : "border-white/10 opacity-60 hover:border-white/25 hover:opacity-100"
+                          }`}
+                          aria-label={`Show ${screenshot.label || `screenshot ${index + 1}`}`}
+                          aria-pressed={index === activeImage}
+                        >
+                          <Image
+                            src={screenshot.src}
+                            alt=""
+                            fill
+                            sizes="112px"
+                            className="object-cover object-top"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="h-48 overflow-hidden">
                   <ProjectThumbnail {...project} />
-                )}
-              </div>
+                </div>
+              )}
 
               <div className="p-6">
                 <div className="flex items-start justify-between gap-4 mb-3">
@@ -183,12 +299,18 @@ function ProjectCard({ project, onClick, index }) {
     >
       <div className="relative h-44 overflow-hidden">
         <motion.div
-          className="w-full h-full bg-slate-900"
+          className="relative w-full h-full bg-slate-900"
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.4 }}
         >
           {project.image ? (
-            <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top" />
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover object-top"
+            />
           ) : (
             <ProjectThumbnail {...project} />
           )}
